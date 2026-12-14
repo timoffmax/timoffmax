@@ -1,25 +1,23 @@
-Backend engineer in Kyiv, nine years in, seven of them on commerce systems. The largest thing here is a Go service.
+Senior PHP backend developer in Kyiv, about nine years of commercial PHP, now focused on Symfony. Adobe Certified Expert — Magento Commerce Developer. Looking for a product team on Symfony where I own backend work end to end. [LinkedIn](https://www.linkedin.com/in/timoffmax)
 
-Four of those years at [PHPro](https://www.phpro.be/) in Belgium, building Adobe Commerce for EU retailers: custom modules, REST and GraphQL APIs, ERP and PIM integrations, performance work. Adobe Certified Expert.
+**PHPro**, Belgium, remote, Aug 2022 – Nov 2026. Senior PHP developer on Adobe Commerce projects for Belgian and EU B2B/B2C retailers, in an English-speaking team: custom modules, REST and GraphQL APIs (one for a headless frontend), ERP, PIM, payment and shipping integrations, RabbitMQ queues, PHPUnit tests, technical analysis and estimates. From August 2025 to September 2026, two or three client projects at once. I also maintained and extended a client's production Symfony 5.4 connector that settles marketplace orders between Stripe and Mirakl: Messenger handler fixes for refunds and order validation, Doctrine entity changes and a migration, a Console command.
 
-Three years before that as the only backend developer at a subscription store, on Magento with its own Vue + TypeScript checkout, across a 10-hour timezone gap.
+**Decima Digital**, Kyiv, Feb 2019 – Aug 2022. Main backend developer of a Montessori toy subscription service, middle and then senior from March 2021, across a 10-hour timezone gap with the client. I built the subscription core in custom Magento 2 modules, a standalone Vue 3 + TypeScript checkout with Stripe Elements, and queue-based integrations on RabbitMQ. I also onboarded the developers who joined for shorter periods and reviewed their code. In a team, I worked on a Symfony application that imported supplier product data into Akeneo PIM.
 
-Earlier, 2015 to 2017: Linux servers and IP telephony on Asterisk and GSM gateways, promoted to senior. Ordering, latency, and calls that drop a leg.
+**Earlier**: Mobilunity (first Magento role, 2018–2019), WEBRA (web-studio client projects on Symfony, Laravel and Yii2, 2017–2018), SMS CLUB (2017), and Linux and Asterisk support at CallWay, promoted to senior (2015–2017). Linux has been my main OS since 2015.
 
-## Go
+In December 2026 I completed seven SymfonyCasts courses on Symfony 7 and 8, including Upgrading to Symfony 8. These are course certificates, not the official Symfony Certification.
 
-[**social-link-tg-bot**](https://github.com/timoffmax/social-link-tg-bot) — ~27k lines of Go across 76 files, 238 commits, 27 version tags to v1.22.0, running at [t.me/social_link_fix_bot](https://t.me/social_link_fix_bot). Send it an Instagram, TikTok, X, YouTube or Reddit link; it returns the media, not a dead preview.
+## Symfony
 
-- No third-party Telegram library: the Bot API client is hand-written under `model/api`, 31 files of typed payloads and multipart upload. Five direct dependencies.
-- At most ten updates processed concurrently off the long-poll loop, a `WaitGroup` drained on SIGINT/SIGTERM, 90s deadline per download.
-- An ordered per-platform fallback chain over ten extraction methods, one of them a headless browser, because upstream sites break without warning.
-- Mutex-guarded outage tracker: admin alert after three failures, explicit recovery note.
-- Hourly redirector probes use separate tracker keys, so they cannot mask failing traffic.
+- [**symfony-cert-trainer**](https://github.com/timoffmax/symfony-cert-trainer): a self-hosted Symfony 8.2 / PHP 8.4 app for practising the Symfony 8 certification exam. Timed exams and training runs over 3,127 community questions, weak-question drills, statistics per topic and week, multi-user progress. Doctrine ORM 3 on SQLite, Tailwind, FrankenPHP in production. 647 PHPUnit tests, PHPStan at level max, CI on PHP 8.4 and 8.5 with automatic version tags.
+- [**claude-cert-trainer**](https://github.com/timoffmax/claude-cert-trainer): the same idea for two Anthropic exams (Claude Certified Architect and Developer, Foundations), on Symfony 8.2 with an original bank of 540 questions, exams weighted by domain and spaced review. About 1,000 PHPUnit tests and a 98% line-coverage gate.
+- [**magento-cli-util**](https://github.com/montikids/magento-cli-util): a Symfony Console tool that turns a copy of a Magento production database into a safe staging one. YAML scenarios anonymise customers, rewrite config and run SQL and n98-magerun2 steps. Written with a colleague; 52 of its 66 commits are mine.
 
-Postgres, with `golang-migrate` applying migrations in-process on boot; if the database is gone the bot runs without it instead of failing to start. CI runs gofmt, vet, build and `go test -race` on every push to `master`; tests cover the reliability and outage code, 3 of the 76 Go files.
+## Go, Python and older PHP
 
-## Also public
+- [**social-link-tg-bot**](https://github.com/timoffmax/social-link-tg-bot), Go, live at [t.me/social_link_fix_bot](https://t.me/social_link_fix_bot). Send it an Instagram, TikTok, X, YouTube or Reddit link, and it returns the media instead of a broken preview. A hand-written Telegram Bot API client with no third-party library, a concurrency limit of ten updates, a graceful drain on SIGTERM, ordered fallback chains per platform, ending in a headless browser where needed, an outage tracker with admin alerts, and PostgreSQL with in-process migrations. 282 commits, 27 tags to v1.22.0, 1,092 Go tests, and CI with gofmt, vet and `go test -race`. A separate owner dashboard in React + TypeScript.
+- [**reminder_tg_bot**](https://github.com/timoffmax/reminder_tg_bot), Python, live at [t.me/timoffmax_reminder_bot](https://t.me/timoffmax_reminder_bot): personal and group reminders with per-user timezones, recurrence, confirmations, snoozing and quiet hours. Times are kept in UTC, and jobs are restored from PostgreSQL on restart. No tests.
+- [**costs**](https://github.com/timoffmax/costs): a Laravel 7 API with Passport behind a Vue 2 SPA, written 2018–2024. It is finished and frozen, and as its README says, it no longer installs on current PHP or Node.
 
-- [**reminder_tg_bot**](https://github.com/timoffmax/reminder_tg_bot) runs in Python at [t.me/timoffmax_reminder_bot](https://t.me/timoffmax_reminder_bot): per-user timezones, recurrence, snoozing and quiet hours, times kept in UTC and rehydrated from Postgres. No tests.
-- [**costs**](https://github.com/timoffmax/costs) is a Laravel 7 API with Passport behind a Vue 2 SPA, written 2018–2024. It is finished and frozen; it will not install on current PHP or Node, as its README says.
-- [**magento-cli-util**](https://github.com/montikids/magento-cli-util) — turns a Magento production database into a safe staging one: anonymised customers, rewritten config, YAML-driven scenarios. 51 of its 63 commits are mine.
+Not public: a personal job-search bot in Python (FastAPI, SQLite, Playwright), built with Claude Code. It runs as hardened systemd services on my own Linux server and has over 10,000 pytest tests. I use Claude Code daily and review every change I ship.
